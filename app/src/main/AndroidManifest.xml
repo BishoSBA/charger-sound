@@ -29,12 +29,6 @@
             </intent-filter>
         </activity>
 
-        <!-- Receiver declared for explicit use by ChargingMonitorService;
-             the static intent-filter is removed — registration is dynamic. -->
-        <receiver
-            android:name=".receiver.ChargingReceiver"
-            android:exported="false" />
-
         <receiver
             android:name=".receiver.BootReceiver"
             android:exported="true">

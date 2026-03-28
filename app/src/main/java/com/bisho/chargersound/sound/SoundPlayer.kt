@@ -27,16 +27,16 @@ object SoundPlayer {
                 mp.release()
                 true
             }
-            // Synchronous prepare keeps playback start inside onReceive() so Android
-            // doesn't kill the process before the sound begins.
-            player.prepare()
-            player.start()
-            // Use mp as token so we can cancel this specific callback from
-            // the completion and error listeners (avoids double-release)
-            handler.postDelayed({
-                runCatching { player.stop() }
-                player.release()
-            }, player /* token */, MAX_DURATION_MS)
+            player.setOnPreparedListener { mp ->
+                mp.start()
+                // Use mp as token so we can cancel this specific callback from
+                // the completion and error listeners (avoids double-release)
+                handler.postDelayed({
+                    runCatching { mp.stop() }
+                    mp.release()
+                }, mp /* token */, MAX_DURATION_MS)
+            }
+            player.prepareAsync()
         } catch (e: Exception) {
             // Fail silently — missing or corrupt file should not crash the app
         }
