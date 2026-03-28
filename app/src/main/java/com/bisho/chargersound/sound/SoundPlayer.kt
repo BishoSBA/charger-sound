@@ -12,18 +12,27 @@ object SoundPlayer {
     private val handler = Handler(Looper.getMainLooper())
 
     fun play(context: Context, uri: Uri, volume: Float) {
+        val clampedVolume = volume.coerceIn(0f, 1f)
         try {
             val player = MediaPlayer()
             player.setDataSource(context, uri)
-            player.setVolume(volume, volume)
+            player.setVolume(clampedVolume, clampedVolume)
             player.setOnPreparedListener { mp ->
                 mp.start()
+                // Use mp as token so we can cancel this specific callback from
+                // the completion and error listeners (avoids double-release)
                 handler.postDelayed({
                     runCatching { mp.stop() }
                     mp.release()
-                }, MAX_DURATION_MS)
+                }, mp /* token */, MAX_DURATION_MS)
+            }
+            player.setOnCompletionListener { mp ->
+                // Clip ended naturally before 3s — cancel the pending stop callback
+                handler.removeCallbacksAndMessages(mp)
+                mp.release()
             }
             player.setOnErrorListener { mp, _, _ ->
+                handler.removeCallbacksAndMessages(mp)
                 mp.release()
                 true
             }
