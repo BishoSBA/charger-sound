@@ -89,7 +89,7 @@ class MainActivity : AppCompatActivity() {
                     binding.tvDisconnectedSound.text =
                         state.disconnectedSoundUri?.let { Uri.parse(it).lastPathSegment }
                             ?: getString(R.string.no_sound_selected)
-                    binding.sliderVolume.value = state.volume * 100f
+                    binding.sliderVolume.value = (state.volume * 100f).coerceIn(0f, 100f)
                     binding.btnTestConnected.isEnabled = state.connectedSoundUri != null
                     binding.btnTestDisconnected.isEnabled = state.disconnectedSoundUri != null
                 }
