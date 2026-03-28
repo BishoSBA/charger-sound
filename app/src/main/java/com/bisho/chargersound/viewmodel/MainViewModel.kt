@@ -35,6 +35,7 @@ class MainViewModel(private val prefs: IPreferencesManager) : ViewModel() {
     }
 
     fun setVolume(volume: Float) {
+        require(volume in 0f..1f) { "Volume must be between 0.0 and 1.0, got $volume" }
         prefs.volume = volume
         _uiState.value = _uiState.value.copy(volume = volume)
     }

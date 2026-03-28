@@ -64,8 +64,13 @@ class MainViewModelTest {
         assertEquals(0.75f, fakePrefs.volume, 0.001f)
     }
 
+    @Test(expected = IllegalArgumentException::class)
+    fun `setVolume throws for out-of-range value`() {
+        viewModel.setVolume(1.5f)
+    }
+
     @Test
-    fun `setEnabled false when already false does not change state value`() {
+    fun `setEnabled false keeps state false`() {
         viewModel.setEnabled(false) // already false
         assertFalse(viewModel.uiState.value.isEnabled)
     }
