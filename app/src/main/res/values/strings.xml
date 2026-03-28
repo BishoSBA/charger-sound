@@ -9,4 +9,7 @@
     <string name="volume_label">Volume</string>
     <string name="battery_optimization_warning">Background sounds may be blocked on some devices. Tap to disable battery optimization for this app.</string>
     <string name="fix_battery">Fix</string>
+    <string name="notification_channel_name">Charger monitor</string>
+    <string name="notification_title">Charger Sound</string>
+    <string name="notification_text">Listening for charger events</string>
 </resources>
