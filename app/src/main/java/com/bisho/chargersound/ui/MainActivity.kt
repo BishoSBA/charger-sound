@@ -14,6 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.bisho.chargersound.R
 import com.bisho.chargersound.data.PreferencesManager
 import com.bisho.chargersound.databinding.ActivityMainBinding
+import com.bisho.chargersound.service.ChargingMonitorService
 import com.bisho.chargersound.sound.SoundPlayer
 import com.bisho.chargersound.viewmodel.MainViewModel
 import com.bisho.chargersound.viewmodel.MainViewModelFactory
@@ -41,6 +42,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setupListeners()
         observeState()
+        startForegroundService(Intent(this, ChargingMonitorService::class.java))
     }
 
     private fun setupListeners() {
