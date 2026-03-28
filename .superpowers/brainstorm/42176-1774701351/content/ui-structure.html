@@ -1,0 +1,87 @@
+<h2>What should the app's UI structure look like?</h2>
+<p class="subtitle">The existing project uses Navigation Component with multiple fragments. We can keep that or simplify.</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup" style="margin:0">
+        <div class="mockup-header">ChargerSound</div>
+        <div class="mockup-body" style="padding:12px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-weight:600">Enable ChargerSound</span>
+            <div style="width:40px;height:22px;background:#4CAF50;border-radius:11px;position:relative">
+              <div style="width:18px;height:18px;background:#fff;border-radius:9px;position:absolute;right:2px;top:2px"></div>
+            </div>
+          </div>
+          <div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px">
+            <div style="font-size:11px;color:#888;margin-bottom:4px">CHARGER CONNECTED SOUND</div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:12px">charging_start.mp3</span>
+              <div style="display:flex;gap:6px">
+                <button class="mock-button" style="padding:2px 8px;font-size:11px">▶ Test</button>
+                <button class="mock-button" style="padding:2px 8px;font-size:11px">Pick</button>
+              </div>
+            </div>
+          </div>
+          <div style="border:1px solid #ddd;border-radius:8px;padding:10px">
+            <div style="font-size:11px;color:#888;margin-bottom:4px">CHARGER DISCONNECTED SOUND</div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:12px">None selected</span>
+              <div style="display:flex;gap:6px">
+                <button class="mock-button" style="padding:2px 8px;font-size:11px">▶ Test</button>
+                <button class="mock-button" style="padding:2px 8px;font-size:11px">Pick</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Single Screen</h3>
+      <p>Everything on one screen. Delete the two-fragment navigation. Clean, minimal, easiest to maintain.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mockup" style="margin:0">
+        <div class="mockup-header">ChargerSound</div>
+        <div class="mockup-body" style="padding:12px;font-size:13px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <span style="font-weight:600">Enable ChargerSound</span>
+            <div style="width:40px;height:22px;background:#4CAF50;border-radius:11px;position:relative">
+              <div style="width:18px;height:18px;background:#fff;border-radius:9px;position:absolute;right:2px;top:2px"></div>
+            </div>
+          </div>
+          <div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px">
+            <div style="font-size:11px;color:#888;margin-bottom:4px">CONNECTED SOUND</div>
+            <div style="display:flex;gap:6px">
+              <button class="mock-button" style="padding:2px 8px;font-size:11px">▶ Test</button>
+              <button class="mock-button" style="padding:2px 8px;font-size:11px">Pick File</button>
+            </div>
+          </div>
+          <div style="border:1px solid #ddd;border-radius:8px;padding:10px;margin-bottom:8px">
+            <div style="font-size:11px;color:#888;margin-bottom:4px">DISCONNECTED SOUND</div>
+            <div style="display:flex;gap:6px">
+              <button class="mock-button" style="padding:2px 8px;font-size:11px">▶ Test</button>
+              <button class="mock-button" style="padding:2px 8px;font-size:11px">Pick File</button>
+            </div>
+          </div>
+          <div style="border:1px solid #ddd;border-radius:8px;padding:10px">
+            <div style="font-size:11px;color:#888;margin-bottom:4px">VOLUME</div>
+            <div style="height:4px;background:#ddd;border-radius:2px;margin-top:6px">
+              <div style="width:70%;height:4px;background:#6200EE;border-radius:2px"></div>
+            </div>
+          </div>
+          <div style="margin-top:8px;padding:8px;background:#FFF3E0;border-radius:6px;font-size:11px">
+            ⚠️ Battery optimization may affect background playback. <span style="color:#6200EE">Fix this →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Single Screen + Extras</h3>
+      <p>Same single screen but with volume slider and a battery optimization warning/guidance banner.</p>
+    </div>
+  </div>
+</div>
