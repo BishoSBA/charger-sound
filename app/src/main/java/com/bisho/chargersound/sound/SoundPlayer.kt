@@ -17,15 +17,6 @@ object SoundPlayer {
             val player = MediaPlayer()
             player.setDataSource(context, uri)
             player.setVolume(clampedVolume, clampedVolume)
-            player.setOnPreparedListener { mp ->
-                mp.start()
-                // Use mp as token so we can cancel this specific callback from
-                // the completion and error listeners (avoids double-release)
-                handler.postDelayed({
-                    runCatching { mp.stop() }
-                    mp.release()
-                }, mp /* token */, MAX_DURATION_MS)
-            }
             player.setOnCompletionListener { mp ->
                 // Clip ended naturally before 3s — cancel the pending stop callback
                 handler.removeCallbacksAndMessages(mp)
@@ -36,7 +27,16 @@ object SoundPlayer {
                 mp.release()
                 true
             }
-            player.prepareAsync()
+            // Synchronous prepare keeps playback start inside onReceive() so Android
+            // doesn't kill the process before the sound begins.
+            player.prepare()
+            player.start()
+            // Use mp as token so we can cancel this specific callback from
+            // the completion and error listeners (avoids double-release)
+            handler.postDelayed({
+                runCatching { player.stop() }
+                player.release()
+            }, player /* token */, MAX_DURATION_MS)
         } catch (e: Exception) {
             // Fail silently — missing or corrupt file should not crash the app
         }

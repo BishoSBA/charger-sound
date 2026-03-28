@@ -4,14 +4,16 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import com.bisho.chargersound.data.PreferencesManager
 import com.bisho.chargersound.sound.SoundPlayer
 
 class ChargingReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        Log.d(TAG, "onReceive: ${intent.action}")
         val prefs = PreferencesManager(context)
-        if (!prefs.isEnabled) return
+        if (!prefs.isEnabled) { Log.d(TAG, "disabled, ignoring"); return }
 
         val now = System.currentTimeMillis()
         if (isWithinDebounce(prefs.lastTriggerTimestamp, now)) return
@@ -23,10 +25,12 @@ class ChargingReceiver : BroadcastReceiver() {
             else -> return
         } ?: return
 
+        Log.d(TAG, "playing URI: $uriString")
         SoundPlayer.play(context, Uri.parse(uriString), prefs.volume)
     }
 
     companion object {
+        private const val TAG = "ChargingReceiver"
         const val DEBOUNCE_MS = 2_000L
     }
 }
