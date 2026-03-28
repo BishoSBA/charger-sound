@@ -21,7 +21,10 @@ class PreferencesManager(context: Context) : IPreferencesManager {
 
     override var volume: Float
         get() = prefs.getFloat(KEY_VOLUME, 1.0f)
-        set(value) = prefs.edit { putFloat(KEY_VOLUME, value) }
+        set(value) {
+            require(value in 0f..1f) { "Volume must be between 0.0 and 1.0, got $value" }
+            prefs.edit { putFloat(KEY_VOLUME, value) }
+        }
 
     override var lastTriggerTimestamp: Long
         get() = prefs.getLong(KEY_LAST_TRIGGER, 0L)

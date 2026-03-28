@@ -16,7 +16,7 @@ class PreferencesManagerTest {
     @Before
     fun setup() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        // Use a test-specific prefs file to avoid polluting the real one
+        // Clear shared prefs before each test for isolation
         context.getSharedPreferences("charger_sound_prefs", android.content.Context.MODE_PRIVATE)
             .edit().clear().commit()
         prefs = PreferencesManager(context)
@@ -66,6 +66,11 @@ class PreferencesManagerTest {
     fun volume_persists() {
         prefs.volume = 0.5f
         assertEquals(0.5f, prefs.volume, 0.001f)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun volume_rejectsOutOfRangeValue() {
+        prefs.volume = 1.5f
     }
 
     @Test
