@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Charger Sound</string>
+    <string name="enable_charger_sound">Enable ChargerSound</string>
+    <string name="connected_sound_label">Charger Connected Sound</string>
+    <string name="disconnected_sound_label">Charger Disconnected Sound</string>
+    <string name="no_sound_selected">None selected</string>
+    <string name="pick_sound">Pick</string>
+    <string name="test_sound">Test ▶</string>
+    <string name="volume_label">Volume</string>
+    <string name="battery_optimization_warning">Background sounds may be blocked on some devices. Tap to disable battery optimization for this app.</string>
+    <string name="fix_battery">Fix</string>
 </resources>
