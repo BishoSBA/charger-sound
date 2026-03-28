@@ -47,6 +47,17 @@ class PreferencesManagerTest {
     }
 
     @Test
+    fun disconnectedSoundUri_defaultsNull() {
+        assertNull(prefs.disconnectedSoundUri)
+    }
+
+    @Test
+    fun disconnectedSoundUri_persists() {
+        prefs.disconnectedSoundUri = "content://media/external/audio/2"
+        assertEquals("content://media/external/audio/2", prefs.disconnectedSoundUri)
+    }
+
+    @Test
     fun volume_defaults1f() {
         assertEquals(1.0f, prefs.volume, 0.001f)
     }
